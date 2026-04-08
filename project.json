@@ -1,0 +1,25 @@
+{
+  "overview": "A premium shoe advertising and e-commerce website inspired by Nike and Adidas, featuring a hero deals carousel, product grid with filters, individual product detail pages, discount badges, cart, checkout, and admin management.",
+  "features": [
+    "Hero carousel with deals of the day auto-rotating slides",
+    "Shoe product grid with discount badges and availability status",
+    "Filters by price, size, category, and availability",
+    "Product detail page with size selector and add to cart",
+    "Slide-out cart panel with checkout flow (Stripe)",
+    "Admin dashboard with image upload and shoe management",
+    "Responsive design for mobile, tablet, and desktop",
+    "Classy aesthetic inspired by Nike and Adidas"
+  ],
+  "category": "ecommerce",
+  "tags": [
+    "shoes",
+    "ecommerce",
+    "fashion",
+    "nike",
+    "adidas",
+    "deals",
+    "carousel",
+    "product-listing"
+  ],
+  "last_updated": "2026-04-08T09:26:27.981Z"
+}

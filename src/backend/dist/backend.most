@@ -1,0 +1,155 @@
+// Version: 1.0.0
+type Availability__115493131 = {#InStock; #LowStock; #OutOfStock};
+type CartItemId__24389395 = Nat;
+type CartItem__1044444615 =
+  {
+    id : CartItemId__24389395;
+    quantity : Nat;
+    shoeId : ShoeId__414930571;
+    size : Text;
+    userId : UserId__158757552
+  };
+type Category__1063378806 = {#Kids; #Men; #Unisex; #Women};
+type Data__159895909<T> = {var count : Nat__490723111; elements : [var ?T]};
+type DealId__1033554506 = DealId__16170712;
+type DealId__16170712 = Nat;
+type Deal__547935933 =
+  {
+    discountPercent : Nat;
+    endTime : Timestamp__301639476;
+    id : DealId__1033554506;
+    isActive : Bool;
+    shoeId : ShoeId__393589640;
+    startTime : Timestamp__301639476
+  };
+type ExternalBlob__246066408 = Blob;
+type Internal__667636161<T> =
+  {children : [var ?Node__92254746<T>]; data : Data__159895909<T>};
+type Leaf__520550824<T> = {data : Data__159895909<T>};
+type Nat__490723111 = Nat__920180692;
+type Nat__920180692 = Nat;
+type Node__92254746<T> =
+  {#internal : Internal__667636161<T>; #leaf : Leaf__520550824<T>};
+type OrderId__197865225 = Nat;
+type OrderId__521176343 = OrderId__197865225;
+type OrderLineItem__782951019 =
+  {
+    quantity : Nat;
+    shoeId : ShoeId__414930571;
+    shoeName : Text;
+    size : Text;
+    unitPrice : Nat
+  };
+type OrderStatus__272730104 =
+  {#Cancelled; #Confirmed; #Delivered; #Pending; #Shipped};
+type Order__141779993 =
+  {
+    createdAt : Timestamp__301639476;
+    id : OrderId__521176343;
+    items : [OrderLineItem__782951019];
+    shippingAddress : ShippingAddress__910423011;
+    status : OrderStatus__272730104;
+    totalPrice : Nat;
+    userId : UserId__158757552
+  };
+type ShippingAddress__910423011 =
+  {
+    addressLine1 : Text;
+    addressLine2 : Text;
+    city : Text;
+    country : Text;
+    fullName : Text;
+    phone : Text;
+    postalCode : Text;
+    state : Text
+  };
+type ShoeId__393589640 = ShoeId__414930571;
+type ShoeId__414930571 = Nat;
+type ShoeId__730723861 = ShoeId__414930571;
+type ShoeType__353671248 =
+  {
+    #Basketball;
+    #Casual;
+    #Football;
+    #Formal;
+    #Hiking;
+    #Running;
+    #Sport;
+    #Tennis;
+    #Training
+  };
+type Shoe__876686778 =
+  {
+    availability : Availability__115493131;
+    brand : Text;
+    category : Category__1063378806;
+    colors : [Text];
+    createdAt : Timestamp__301639476;
+    description : Text;
+    discountPercent : Nat;
+    id : ShoeId__730723861;
+    images : [ExternalBlob__246066408];
+    isDealsOfTheDay : Bool;
+    isFeatured : Bool;
+    name : Text;
+    originalPrice : Nat;
+    salePrice : Nat;
+    shoeType : ShoeType__353671248;
+    sizes : [SizeEntry__200042152]
+  };
+type SizeEntry__200042152 = {available : Bool; size : Text};
+type Timestamp__301639476 = Int;
+type UserId__158757552 = Principal;
+actor {
+  stable admins :
+    {var root : Node__92254746<UserId__158757552>; var size : Nat__490723111};
+  stable cartItemIdBox :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable cartItems :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?CartItem__1044444615]];
+      var elementIndex : Nat__490723111
+    };
+  stable dealIdBox :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable deals :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Deal__547935933]];
+      var elementIndex : Nat__490723111
+    };
+  stable orderIdBox :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable orders :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Order__141779993]];
+      var elementIndex : Nat__490723111
+    };
+  stable var seeded : Bool;
+  stable shoeIdBox :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Nat]];
+      var elementIndex : Nat__490723111
+    };
+  stable shoes :
+    {
+      var blockIndex : Nat__490723111;
+      var blocks : [var [var ?Shoe__876686778]];
+      var elementIndex : Nat__490723111
+    }
+};

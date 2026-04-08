@@ -1,0 +1,214 @@
+type _ImmutableObjectStorageRefillResult = 
+ record {
+   success: opt bool;
+   topped_up_amount: opt nat;
+ };
+type _ImmutableObjectStorageRefillInformation = record {
+                                                  proposed_top_up_amount:
+                                                   opt nat;};
+type _ImmutableObjectStorageCreateCertificateResult = 
+ record {
+   blob_hash: text;
+   method: text;
+ };
+type UserId = principal;
+type Timestamp = int;
+type SortOrder = 
+ variant {
+   DiscountDesc;
+   Newest;
+   PriceAsc;
+   PriceDesc;
+ };
+type SizeEntry = 
+ record {
+   available: bool;
+   size: text;
+ };
+type ShoeType = 
+ variant {
+   Basketball;
+   Casual;
+   Football;
+   Formal;
+   Hiking;
+   Running;
+   Sport;
+   Tennis;
+   Training;
+ };
+type ShoeInput = 
+ record {
+   availability: Availability;
+   brand: text;
+   category: Category;
+   colors: vec text;
+   description: text;
+   discountPercent: nat;
+   images: vec ExternalBlob;
+   isDealsOfTheDay: bool;
+   isFeatured: bool;
+   name: text;
+   originalPrice: nat;
+   salePrice: nat;
+   shoeType: ShoeType;
+   sizes: vec SizeEntry;
+ };
+type ShoeId = nat;
+type ShoeFilter = 
+ record {
+   availability: opt Availability;
+   category: opt Category;
+   maxPrice: opt nat;
+   minPrice: opt nat;
+   shoeType: opt ShoeType;
+   size: opt text;
+   sortOrder: opt SortOrder;
+ };
+type Shoe = 
+ record {
+   availability: Availability;
+   brand: text;
+   category: Category;
+   colors: vec text;
+   createdAt: Timestamp;
+   description: text;
+   discountPercent: nat;
+   id: ShoeId;
+   images: vec ExternalBlob;
+   isDealsOfTheDay: bool;
+   isFeatured: bool;
+   name: text;
+   originalPrice: nat;
+   salePrice: nat;
+   shoeType: ShoeType;
+   sizes: vec SizeEntry;
+ };
+type ShippingAddress = 
+ record {
+   addressLine1: text;
+   addressLine2: text;
+   city: text;
+   country: text;
+   fullName: text;
+   phone: text;
+   postalCode: text;
+   state: text;
+ };
+type OrderStatus = 
+ variant {
+   Cancelled;
+   Confirmed;
+   Delivered;
+   Pending;
+   Shipped;
+ };
+type OrderLineItem = 
+ record {
+   quantity: nat;
+   shoeId: ShoeId;
+   shoeName: text;
+   size: text;
+   unitPrice: nat;
+ };
+type OrderId = nat;
+type Order = 
+ record {
+   createdAt: Timestamp;
+   id: OrderId;
+   items: vec OrderLineItem;
+   shippingAddress: ShippingAddress;
+   status: OrderStatus;
+   totalPrice: nat;
+   userId: UserId;
+ };
+type ExternalBlob = blob;
+type DealInput = 
+ record {
+   discountPercent: nat;
+   endTime: Timestamp;
+   shoeId: ShoeId;
+   startTime: Timestamp;
+ };
+type DealId = nat;
+type Deal = 
+ record {
+   discountPercent: nat;
+   endTime: Timestamp;
+   id: DealId;
+   isActive: bool;
+   shoeId: ShoeId;
+   startTime: Timestamp;
+ };
+type Category = 
+ variant {
+   Kids;
+   Men;
+   Unisex;
+   Women;
+ };
+type CartItemInput = 
+ record {
+   quantity: nat;
+   shoeId: ShoeId;
+   size: text;
+ };
+type CartItemId = nat;
+type CartItem = 
+ record {
+   id: CartItemId;
+   quantity: nat;
+   shoeId: ShoeId;
+   size: text;
+   userId: UserId;
+ };
+type Availability = 
+ variant {
+   InStock;
+   LowStock;
+   OutOfStock;
+ };
+service : {
+  _immutableObjectStorageBlobsAreLive: (hashes: vec blob) -> (vec bool) query;
+  _immutableObjectStorageBlobsToDelete: () -> (vec blob) query;
+  _immutableObjectStorageConfirmBlobDeletion: (blobs: vec blob) -> ();
+  _immutableObjectStorageCreateCertificate: (blobHash: text) ->
+   (_ImmutableObjectStorageCreateCertificateResult);
+  _immutableObjectStorageRefillCashier: (refillInformation:
+   opt _ImmutableObjectStorageRefillInformation) ->
+   (_ImmutableObjectStorageRefillResult);
+  _immutableObjectStorageUpdateGatewayPrincipals: () -> ();
+  addAdmin: (newAdmin: UserId) -> ();
+  addToCart: (input: CartItemInput) -> (CartItem);
+  adminCreateDeal: (input: DealInput) -> (Deal);
+  adminCreateShoe: (input: ShoeInput) -> (Shoe);
+  adminDeleteDeal: (id: DealId) -> (bool);
+  adminDeleteShoe: (id: ShoeId) -> (bool);
+  adminListAllOrders: () -> (vec Order);
+  adminSetDealActive: (id: DealId, isActive: bool) -> (bool);
+  adminUpdateDeal: (id: DealId, input: DealInput) -> (opt Deal);
+  adminUpdateOrderStatus: (orderId: OrderId, status: OrderStatus) ->
+   (opt Order);
+  adminUpdateShoe: (id: ShoeId, input: ShoeInput) -> (opt Shoe);
+  clearMyCart: () -> ();
+  createOrder: (shippingAddress: ShippingAddress) -> (Order);
+  filterShoes: (filter: ShoeFilter) -> (vec Shoe) query;
+  getDeal: (id: DealId) -> (opt Deal) query;
+  getMyCart: () -> (vec CartItem) query;
+  getMyOrder: (orderId: OrderId) -> (opt Order) query;
+  getShoe: (id: ShoeId) -> (opt Shoe) query;
+  isAdmin: () -> (bool) query;
+  listActiveDeals: () -> (vec Deal) query;
+  listAdmins: () -> (vec UserId) query;
+  listAllDeals: () -> (vec Deal) query;
+  listDealsOfTheDay: () -> (vec Shoe) query;
+  listFeaturedShoes: () -> (vec Shoe) query;
+  listMyOrders: () -> (vec Order) query;
+  listShoes: () -> (vec Shoe) query;
+  listShoesByCategory: (category: Category) -> (vec Shoe) query;
+  listShoesByType: (shoeType: ShoeType) -> (vec Shoe) query;
+  removeAdmin: (target: UserId) -> ();
+  removeFromCart: (itemId: CartItemId) -> (bool);
+  updateCartItemQuantity: (itemId: CartItemId, quantity: nat) ->
+   (opt CartItem);
+}
